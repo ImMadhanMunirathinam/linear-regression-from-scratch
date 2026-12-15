@@ -6,15 +6,40 @@ y = np.array([2.0, 5.0])
 
 w = 1.0
 b = 0.0
+epsilon = 0.01
+
+def calculate_mse(w, b, x, y):
+    predictions = w * x + b
+    return np.mean((predictions - y) ** 2)
 
 predictions = w * x + b
 errors = predictions - y
+dw = 2 * np.mean(errors * x)
+db = 2 * np.mean(errors)
+
+original_mse = calculate_mse(w, b, x, y)
+nudged_mse = calculate_mse(w + epsilon, b, x, y)
+
+numerical_dw = (nudged_mse - original_mse) / epsilon
+analytical_dw = dw
+
+print("Original MSE:", original_mse)
+print("MSE after nudging w:", nudged_mse)
+print("Numerical weight gradient:", numerical_dw)
+print("Analytical weight gradient:", analytical_dw)
+
+nudged_bias_mse = calculate_mse(w, b + epsilon, x, y)
+numerical_db = (nudged_bias_mse - original_mse) / epsilon
+analytical_db = db
+
+print("MSE after nudging b:", nudged_bias_mse)
+print("Numerical bias gradient:", numerical_db)
+print("Analytical bias gradient:", analytical_db)
 
 print("Predictions:", predictions)
 print("Errors:", errors)
 
-dw = 2 * np.mean(errors * x)
-db = 2 * np.mean(errors)
+
 
 print("Weight gradient:", dw)
 print("Bias gradient:", db)
