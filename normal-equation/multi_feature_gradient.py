@@ -66,3 +66,7 @@ print("Final MSE:", loss_history[-1])
 final_predictions = X @ w + b
 print("Final predictions:", final_predictions)
 print("Actual targets:", y)
+
+final_predictions = X @ w + b
+print("Final predictions:", final_predictions)
+print("Actual targets:", y)
